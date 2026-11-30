@@ -5,6 +5,14 @@ def bracket_validator(s: str) -> bool:
         if c in "([{":
             stack.append(c)
         elif c in pairs:
-            if not stack or stack.pop() != pairs[c]:
+            if stack == []:
                 return False
-    return not stack
+            top = stack.pop()
+            if top != pairs[c]:
+                return False
+    if stack == []:
+        return True
+    return False
+
+if __name__ == "__main__":
+    bracket_validator("()[]{}")
