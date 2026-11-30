@@ -31,7 +31,7 @@ Status: `todo` / `started` / `done`
 
 | Lvl | Exercise | Status | Trap to remember | Key idea (one sentence) |
 |---|---|---|---|---|
-| 1 | bracket_validator | started | check `not stack` **before** `pop()`; `"(("` must be False | A stack remembers the most recent unclosed bracket, which is the only one allowed to close next. |
+| 1 | bracket_validator | started | check `stack == []` **before** `pop()`; `"(("` must be False; a typo in `pairs` breaks every check silently | The stack holds the opening brackets still waiting; the last one added is the innermost and must close first. |
 | 1 | cryptic_sorter | todo | `sorted()` and `list.sort()` are **forbidden**; use strict `>` so equal strings keep input order | Compare tuples `(len, lower, vowels)`: Python compares them element by element. |
 | 2 | echo_validator | todo | only letters count; `""` returns **False** | Clean the string first, then compare it with its reverse. |
 | 2 | mirror_matrix | todo | return a **new** matrix | `row[::-1]` is a reversed copy of each row. |
@@ -62,3 +62,4 @@ Status: `todo` / `started` / `done`
 ## Where we stopped
 
 - 2026-11-27: Session 1, bracket_validator. Open questions: predict `")("`, `"([]"`, `"]"`, `"a{b[c]d}e"`, and explain why `not stack` must come before `stack.pop()`.
+- 2026-11-30: bracket_validator still **started**. Code in `self/` passes 10/10 (style: dictionary + `c in ")]}"` + `stack == []` + `top = stack.pop()`), but `top = stack.pop()` and the partner check after it are not clear yet. Keep practicing that part before moving on. echo_validator: line-by-line walkthrough done, blind rewrite later.
