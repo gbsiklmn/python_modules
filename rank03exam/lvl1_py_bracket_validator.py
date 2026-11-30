@@ -15,4 +15,4 @@ def bracket_validator(s: str) -> bool:
     return False
 
 if __name__ == "__main__":
-    bracket_validator("()[]{}")
+    print(bracket_validator("()[]{}"))
