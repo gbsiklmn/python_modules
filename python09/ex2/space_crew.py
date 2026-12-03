@@ -119,7 +119,8 @@ def main() -> None:
         )
     except ValidationError as e:
         print("Expected validation error:")
-        print(e.errors()[0]["ctx"]["error"])
+        error = e.errors()[0]
+        print(error.get("ctx", {}).get("error", error["msg"]))
 
 
 if __name__ == "__main__":
