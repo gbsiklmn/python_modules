@@ -4,11 +4,11 @@ def bracket_validator(s: str) -> bool:
     for c in s:
         if c in "([{":
             stack.append(c)
-        elif c in ")]}":
+        if c in ")]}":
             if stack == []:
                 return False
-            top = stack.pop()
-            if top != pairs[c]:
+            openbracket = stack.pop() # only opening bracket
+            if openbracket != pairs[c]: #it checks the value
                 return False
 
     if stack == []:
@@ -16,4 +16,4 @@ def bracket_validator(s: str) -> bool:
     return False
 
 if __name__ == "__main__":
-    print(bracket_validator("()"))
+    print(bracket_validator("[()]"))
