@@ -10,11 +10,13 @@ def cryptic_sorter(strings: list[str]) -> list[str]:
     result = list(strings)
     n = len(result)
     for i in range(n):
-        swapped = False
-        for j in range(n - 1 - i):
+        for j in range(n - 1):
             if sort_key(result[j]) > sort_key(result[j + 1]):
-                result[j], result[j + 1] = result[j + 1], result[j]
-                swapped = True
-        if not swapped:
-            break
+                temp = result[j]
+                result[j] = result[j + 1]
+                result[j+ 1] = temp
     return result
+
+
+if __name__ == "__main__":
+    print(cryptic_sorter(["apple", "cat", "banana", "dog", "elephant"]))
