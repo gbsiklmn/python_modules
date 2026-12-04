@@ -15,5 +15,11 @@ def bracket_validator(s: str) -> bool:
         return True
     return False
 
+#create dictionary with pairs and empty stack
+#then if found the opening bracket append to stack 
+#if fount the closing bracket pop from the stack
+
+
+
 if __name__ == "__main__":
     print(bracket_validator("[()]"))

@@ -17,6 +17,8 @@ def cryptic_sorter(strings: list[str]) -> list[str]:
                 result[j+ 1] = temp
     return result
 
+# "Make a tuple key: length, lowercase, vowels." 
+# and "Bubble sort: n passes, compare neighbours, swap if left > right."
 
 if __name__ == "__main__":
     print(cryptic_sorter(["apple", "cat", "banana", "dog", "elephant"]))
