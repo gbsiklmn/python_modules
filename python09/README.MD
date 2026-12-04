@@ -9,6 +9,11 @@ ex1: an Enum for the contact types, and @model_validator(mode='after') for rules
 ex2: nested models. A mission contains a list of crew members. Pydantic validates each member, then my validator checks rules over the whole crew, like 'at least one commander or captain'.
 I used Pydantic v2 syntax, so @model_validator, not the deprecated @validator."
 -----
+"what is a model validator?"
+A model validator is your own checking function that Pydantic runs on the whole object, so it can check rules involving several fields at once.
+--
+
+
 The 2-sentence version
 If the evaluator just says "so, what's this about?":
 
