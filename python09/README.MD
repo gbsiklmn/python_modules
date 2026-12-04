@@ -43,3 +43,54 @@ Tools
 "What does flake8 check?" Style (PEP 8): line length (79), spacing, unused imports, and similar. It doesn't check types.
 "What does mypy check?" Type hints, without running the code. That's why crew_size=25 passes mypy but fails Pydantic.
 "What does if __name__ == "__main__": do?" It runs main() only when the file is executed directly, not when it's imported. That's what lets you import your models in the REPL during the defense.
+
+-------------
+AFTER all fields have passed their own checks:      ← @model_validator(mode='after')
+
+    FUNCTION check_contact_rules(the finished contact):
+
+        IF the contact ID does NOT start with "AC":
+            STOP → error "Contact ID must start with 'AC'"
+
+        IF the type is PHYSICAL  AND  it is NOT verified:
+            STOP → error "Physical contact reports must be verified"
+
+        IF the type is TELEPATHIC  AND  fewer than 3 witnesses:
+            STOP → error "Telepathic contact requires at least 3 witnesses"
+
+        IF the signal is stronger than 7.0  AND  there is NO message:
+            STOP → error "Strong signals must include a received message"
+
+        All 4 rules passed → RETURN the contact
+-----------
+AFTER all fields have passed (including every CrewMember):   ← mode='after'
+
+    FUNCTION check_mission_rules(the finished mission):
+
+        ── Rule 1: ID prefix ──
+        IF the mission ID does NOT start with "M":
+            STOP → error "Mission ID must start with 'M'"
+
+        ── Rule 2: at least one leader ──
+        has_leader = NO
+        FOR EACH member in the crew:
+            IF member's rank is COMMANDER or CAPTAIN:
+                has_leader = YES
+        IF has_leader is still NO:
+            STOP → error "Mission must have at least one Commander or Captain"
+
+        ── Rule 3: experience on long missions ──
+        IF the mission lasts more than 365 days:
+            experienced = 0
+            FOR EACH member in the crew:
+                IF member has 5 or more years of experience:
+                    experienced = experienced + 1
+            IF experienced is less than HALF the crew size:
+                STOP → error "Long missions need at least 50% experienced crew"
+
+        ── Rule 4: everyone active ──
+        FOR EACH member in the crew:
+            IF member is NOT active:
+                STOP → error "All crew members must be active"
+
+        All 4 rules passed → RETURN the mission
