@@ -25,6 +25,24 @@ An exercise counts as done when I can rewrite it blind in under 10 minutes and i
 | 6 | Sorting by hand | cryptic_sorter (lvl1) | bubble sort with a tuple key |
 | 7 | Mock exam | random exercise per level, 1 to 6, timed, blind | exam conditions |
 
+## Schedule to the 10 December exam
+
+Retakes are possible until the end of February, but each attempt means travelling to another city.
+Each day: the new exercises + blind rewrites of the earlier ones in `self/`.
+
+| Day | New | Blind rewrites |
+|---|---|---|
+| Thu 4 Dec | echo_validator, mirror_matrix | bracket_validator, cryptic_sorter |
+| Fri 5 Dec | inter, hidenp, string_sculptor, twist_sequence | echo_validator, mirror_matrix, cryptic_sorter |
+| Sat 6 Dec | anagram, string_permutation_checker, pattern_tracker, whisper_cipher | Friday's four + bracket_validator |
+| Sun 7 Dec | shadow_merge, number_base_converter | Saturday's four |
+| Mon 8 Dec | **Mock exam**, one random exercise per level, timed, no notes, then fix weak spots | weakest ones |
+| Tue 9 Dec | travel: read the tracker's trap column and the exam-day checklist only | |
+| Wed 10 Dec | **exam** | |
+
+**Go / no-go check on Mon 8 Dec evening:** if the mock exam goes well (most levels written blind and passing on the first run), go.
+If not, postponing costs nothing but a trip: book a later date and keep the same method with a calmer pace.
+
 ## Exercise tracker
 
 Status: `todo` / `started` / `done`
@@ -32,7 +50,7 @@ Status: `todo` / `started` / `done`
 | Lvl | Exercise | Status | Trap to remember | Key idea (one sentence) |
 |---|---|---|---|---|
 | 1 | bracket_validator | started | check `stack == []` **before** `pop()`; `"(("` must be False; a typo in `pairs` breaks every check silently | The stack holds the opening brackets still waiting; the last one added is the innermost and must close first. |
-| 1 | cryptic_sorter | todo | `sorted()` and `list.sort()` are **forbidden**; use strict `>` so equal strings keep input order | Compare tuples `(len, lower, vowels)`: Python compares them element by element. |
+| 1 | cryptic_sorter | started | `sorted()` and `list.sort()` are **forbidden**; use strict `>` so equal strings keep input order | Compare tuples `(len, lower, vowels)`: Python compares them element by element. |
 | 2 | echo_validator | todo | only letters count; `""` returns **False** | Clean the string first, then compare it with its reverse. |
 | 2 | mirror_matrix | todo | return a **new** matrix | `row[::-1]` is a reversed copy of each row. |
 | 3 | hidenp | todo | `""` is True; `"aaaa"` in `"aaa"` is False | Advance the index in `small` only when the characters match. |
@@ -63,3 +81,4 @@ Status: `todo` / `started` / `done`
 
 - 2026-11-27: Session 1, bracket_validator. Open questions: predict `")("`, `"([]"`, `"]"`, `"a{b[c]d}e"`, and explain why `not stack` must come before `stack.pop()`.
 - 2026-11-30: bracket_validator still **started**. Code in `self/` passes 10/10 (style: dictionary + `c in ")]}"` + `stack == []` + `top = stack.pop()`), but `top = stack.pop()` and the partner check after it are not clear yet. Keep practicing that part before moving on. echo_validator: line-by-line walkthrough done, blind rewrite later.
+- 2026-12-04: all python modules passed, only the exam is left. bracket_validator: reference rewritten by hand (uses `openbracket = stack.pop()`), `#` comments instead of `"""`. cryptic_sorter: kept `sort_key` + bubble sort with simple loop (no `swapped`, `range(n - 1)`, `temp` swap); line-14 bracket bug found; blind rewrite in `self/` still to do. echo_validator: goal explained, user to describe the cleaning step in their own words.
